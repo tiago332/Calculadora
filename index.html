@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!-- Declaração do tipo de documento HTML5 -->
+<html lang="en">
+<!-- Início do documento HTML com idioma inglês -->
+<head>
+    <!-- Cabeçalho do documento com metadados -->
+    <meta charset="UTF-8">
+    <!-- Define a codificação de caracteres como UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Configura a viewport para dispositivos móveis -->
+    <title>Calculadora</title>
+    <!-- Título da página exibido na aba do navegador -->
+    <link rel="icon" type="image/x-icon" href="photos/icon/matematicas.png">
+    <!-- Ícone da página -->
+    <style>
+    /* Estilos CSS para a página */
+    * {
+        /* Reset de margens e paddings para todos os elementos */
+        margin: 0;
+        padding: 0;
+    }
+    html, body {
+        /* Define altura mínima e cor do texto para html e body */
+        min-height: 100%;
+        color: white;
+    }
+    .fundo {    
+        /* Classe para o fundo da página com gradiente */
+        min-height: 100vh;
+        background: linear-gradient(45deg, black, red);
+        text-align: center;
+    }
+    .calculadora {
+        /* Classe para o container da calculadora */
+        position: absolute;
+        background-color: rgba(0, 0, 0, 0.4);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        border-radius: 15px;
+        padding: 15px;
+    }
+    .button {
+        /* Classe para os botões da calculadora */
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+        cursor: pointer;
+        background-color: rgb(31, 31, 31);
+        border:none;
+        color: white;
+        margin: 3px;
+    }
+    .button:hover {
+        /* Estilo hover para os botões */
+        background-color: rgb(0, 0, 0);
+    }
+    #resultado {
+        /* ID para o display de resultado */
+        background-color: rgb(31, 31, 31);
+        width: 218px;
+        height: 50px;
+        margin: 0 auto 15px auto;
+        font-size: 24px;
+        line-height: 50px;
+        border-radius: 5px;
+        color: white;
+        text-align: right;
+        padding: 5px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    </style>
+</head>
+<body>
+<!-- Corpo da página -->
+<div class="fundo">
+    <!-- Div do fundo com gradiente -->
+    <h1>Tiago Santos</h1>
+    <!-- Título do autor -->
+    <div class="calculadora">
+        <!-- Container da calculadora -->
+        <h1>Calculadora</h1>
+        <!-- Título da calculadora -->
+        <p id="resultado"></p>
+        <!-- Parágrafo para exibir o resultado -->
+        <table>
+        <!-- Tabela para organizar os botões -->
+            <tr>
+                <!-- Primeira linha de botões -->
+                <td><button class="button" onclick="clean()">C</button></td>
+                <!-- Botão de limpar -->
+                <td><button class="button" onclick="backspace()"><</button></td>
+                <!-- Botão de backspace -->
+                <td><button class="button" onclick="insert('/')">/</button></td>
+                <!-- Botão de divisão -->
+                <td><button class="button" onclick="insert('*')">X</button></td>
+                <!-- Botão de multiplicação -->
+            </tr>
+            <tr>
+                <!-- Segunda linha -->
+                <td><button class="button" onclick="insert('7')">7</button></td>
+                <td><button class="button" onclick="insert('8')">8</button></td>
+                <td><button class="button" onclick="insert('9')">9</button></td>
+                <td><button class="button" onclick="insert('-')">-</button></td>
+            </tr>
+            <tr>
+                <!-- Terceira linha -->
+                <td><button class="button" onclick="insert('4')">4</button></td>
+                <td><button class="button" onclick="insert('5')">5</button></td>
+                <td><button class="button" onclick="insert('6')">6</button></td>
+                <td><button class="button" onclick="insert('+')">+</button></td>
+            </tr>
+            <tr>
+                <!-- Quarta linha -->
+                <td><button class="button" onclick="insert('1')">1</button></td>
+                <td><button class="button" onclick="insert('2')">2</button></td>
+                <td><button class="button" onclick="insert('3')">3</button></td>
+                <td rowspan="2"><button class="button" style="height: 106px;" onclick="calculate()">=</button></td>
+                <!-- Botão de igual, ocupa duas linhas -->
+            </tr>
+            <tr>
+                <!-- Quinta linha -->
+                <td colspan="2"><button class="button" style="width: 106px;" onclick="insert('0')">0</button></td>
+                <!-- Botão zero, ocupa duas colunas -->
+                <td><button class="button" onclick="insert('.')">.</button></td>
+                <!-- Botão ponto -->
+            </tr>
+        </table>
+    </div>
+</div>
+<script>
+    /* JavaScript para a funcionalidade da calculadora */
+    function insert(num) {
+        // Função para inserir números e operadores no display
+       var numero = document.getElementById('resultado').innerText; // Obtém o texto atual do elemento com ID 'resultado'
+       document.getElementById('resultado').innerText = numero + num; // Concatena o novo valor ao texto existente
+    }
+    function clean(){
+        // Função para limpar o display
+        document.getElementById('resultado').innerHTML = ""; // Define o conteúdo HTML do elemento como vazio
+    }
+    function backspace(){
+        // Função para remover o último caractere do display
+        var resultado = document.getElementById('resultado').innerText; // Obtém o texto atual
+        document.getElementById('resultado').innerText = resultado.substring(0, resultado.length - 1); // Remove o último caractere usando substring
+    }
+    function calculate(){
+        // Função para calcular a expressão no display
+        var resultado = document.getElementById('resultado').innerText; // Obtém a expressão a ser calculada
+        if(resultado){
+            try {
+                // Tenta avaliar a expressão
+                document.getElementById('resultado').innerText = eval(resultado); // Avalia a expressão matemática e exibe o resultado
+            } catch (e) {
+                // Se houver erro, mostra "Erro" e limpa após 2 segundos
+                document.getElementById('resultado').innerText = "Erro"; // Exibe mensagem de erro
+                setTimeout(function() { // Executa a função anônima após 2 segundos
+                    document.getElementById('resultado').innerText = ""; // Limpa o display
+                }, 2000); // Atraso de 2000 milissegundos (2 segundos)
+            }
+        }
+    }
+</script>
+</body>
+</html>
